@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация | Python Companion{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container auth-wrap">
+        <div class="auth-left reveal">
+            <span class="section-tag">Регистрация</span>
+            <h1>Создай аккаунт и начни обучение</h1>
+            <p>
+                Получи доступ к урокам, практике, личному профилю и системе отслеживания прогресса.
+            </p>
+
+            <div class="auth-points">
+                <div class="auth-point">
+                    <span>01</span>
+                    <p>Уроки по уровням сложности</p>
+                </div>
+                <div class="auth-point">
+                    <span>02</span>
+                    <p>Современный и удобный интерфейс</p>
+                </div>
+                <div class="auth-point">
+                    <span>03</span>
+                    <p>Практика и личный прогресс</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-right reveal delay-1">
+            <div class="auth-card">
+                <h2>Регистрация</h2>
+
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary auth-submit">Создать аккаунт</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

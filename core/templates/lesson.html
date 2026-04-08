@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }} | Python Companion{% endblock %}
+
+{% block content %}
+<section class="page-hero small">
+    <div class="container reveal">
+        <span class="section-tag">Урок</span>
+        <h1>{{ lesson.title }}</h1>
+        <p class="page-subtitle">{{ lesson.description }}</p>
+
+        <div class="lesson-meta">
+            <span class="meta-chip">Сложность: {{ lesson.difficulty }}</span>
+
+            {% if is_completed %}
+                <span class="meta-chip">✔ Просмотрено</span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container lesson-layout">
+        <article class="content-card reveal">
+            <h2>Содержание урока</h2>
+
+            <div class="lesson-content">
+                <div class="fade-in">
+                    {{ lesson.content|safe }}
+                </div>
+            </div>
+
+            {% if lesson.code %}
+            <div class="code-block">
+                <div class="code-header">
+                    <h3>Пример кода</h3>
+                    <button class="copy-btn" type="button">Копировать</button>
+                </div>
+                <pre><code>{{ lesson.code|escape }}</code></pre>
+            </div>
+            {% endif %}
+
+            {% if next_lesson %}
+            <div class="lesson-next-box">
+                <a href="{% url 'lesson_detail' next_lesson.id %}" class="btn btn-primary next-lesson-btn">
+                    Следующий урок: {{ next_lesson.title }} →
+                </a>
+            </div>
+            {% endif %}
+        </article>
+
+        <aside class="sidebar-card reveal delay-1">
+            <h3>Навигация</h3>
+            <ul class="sidebar-list">
+                <li><a href="{% url 'lessons' %}">← Назад к урокам</a></li>
+                <li><a href="{% url 'practice' %}">Перейти к практике</a></li>
+                <li><a href="{% url 'profile' %}">Открыть профиль</a></li>
+            </ul>
+
+            <div class="mini-note">
+                <h4>Описание</h4>
+                <p>{{ lesson.description }}</p>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

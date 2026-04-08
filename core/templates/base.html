@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Python Companion{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <span class="logo-icon">⬢</span>
+                <span class="logo-text">Python Companion</span>
+            </a>
+
+            <nav class="nav">
+                <a href="{% url 'home' %}" class="nav-link">Главная</a>
+                <a href="{% url 'lessons' %}" class="nav-link">Уроки</a>
+                <a href="{% url 'practice' %}" class="nav-link">Практика</a>
+                <a href="{% url 'profile' %}" class="nav-link">Профиль</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="{% url 'register' %}" class="btn btn-outline">Регистрация</a>
+            </div>
+
+            <button class="burger" id="burgerBtn" type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="{% url 'home' %}" class="mobile-link">Главная</a>
+            <a href="{% url 'lessons' %}" class="mobile-link">Уроки</a>
+            <a href="{% url 'practice' %}" class="mobile-link">Практика</a>
+            <a href="{% url 'profile' %}" class="mobile-link">Профиль</a>
+            <a href="{% url 'register' %}" class="mobile-link mobile-register">Регистрация</a>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <h3>Python Companion</h3>
+                <p>Современная платформа для изучения Python: теория, практика, прогресс и развитие.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'lessons' %}">Уроки</a>
+                <a href="{% url 'practice' %}">Практика</a>
+                <a href="{% url 'profile' %}">Профиль</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

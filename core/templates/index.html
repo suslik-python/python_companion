@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная | Python Companion{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-left reveal">
+            <span class="hero-badge">Современная платформа обучения</span>
+            <h1>
+                Изучай <span class="gradient-text">Python</span>
+                системно, красиво и с практикой
+            </h1>
+            <p class="hero-text">
+                Осваивай язык Python по уровням сложности: от базовых конструкций до
+                продвинутых тем. Уроки, практика, профиль, прогресс и современный интерфейс
+                в одном месте.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'lessons' %}" class="btn btn-primary">Начать обучение</a>
+                <a href="{% url 'practice' %}" class="btn btn-glass">Смотреть практику</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3>9+</h3>
+                    <p>уроков по Python</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3</h3>
+                    <p>уровня сложности</p>
+                </div>
+                <div class="stat-card">
+                    <h3>∞</h3>
+                    <p>путь к росту</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right reveal delay-1">
+            <div class="code-window">
+                <div class="code-top">
+                    <span></span><span></span><span></span>
+                </div>
+                <pre><code>def start_journey():
+    level = "beginner"
+    progress = 0
+
+    while progress &lt; 100:
+        learn("Python")
+        practice()
+        progress += 10
+
+    return "ready for real projects"</code></pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">Преимущества</span>
+            <h2>Структура, которая помогает расти</h2>
+            <p>Платформа спроектирована так, чтобы ученик не терялся и двигался по понятному пути.</p>
+        </div>
+
+        <div class="features-grid">
+            <article class="feature-card reveal">
+                <div class="feature-icon">◈</div>
+                <h3>Пошаговые уроки</h3>
+                <p>Каждая тема подаётся последовательно: определение, объяснение, пример, закрепление.</p>
+            </article>
+
+            <article class="feature-card reveal delay-1">
+                <div class="feature-icon">◉</div>
+                <h3>Практические задания</h3>
+                <p>После теории ученик сразу решает задачи, чтобы закрепить синтаксис и логику.</p>
+            </article>
+
+            <article class="feature-card reveal delay-2">
+                <div class="feature-icon">✦</div>
+                <h3>Личный профиль</h3>
+                <p>Профиль пользователя помогает отслеживать прогресс, достижения и активность.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">Уровни</span>
+            <h2>Три этапа обучения</h2>
+        </div>
+
+        <div class="levels-grid">
+            <div class="level-card reveal">
+                <span class="level-label beginner">Новичок</span>
+                <h3>Основы Python</h3>
+                <p>Переменные, типы данных, условия, циклы, функции и базовая логика.</p>
+            </div>
+
+            <div class="level-card reveal delay-1">
+                <span class="level-label medium">Средний</span>
+                <h3>Уверенное владение</h3>
+                <p>Списки, словари, строки, работа с файлами, модули и структурирование кода.</p>
+            </div>
+
+            <div class="level-card reveal delay-2">
+                <span class="level-label advanced">Продвинутый</span>
+                <h3>Реальные задачи</h3>
+                <p>ООП, Django, API, архитектура приложений и подготовка к большим проектам.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-box reveal">
+            <div>
+                <span class="section-tag">Старт</span>
+                <h2>Готов начать путь в Python?</h2>
+                <p>Открой уроки и начни формировать сильную базу уже сейчас.</p>
+            </div>
+            <a href="{% url 'lessons' %}" class="btn btn-primary">Перейти к урокам</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

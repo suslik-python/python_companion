@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Уроки | Python Companion{% endblock %}
+
+{% block content %}
+<section class="page-hero small">
+    <div class="container reveal">
+        <span class="section-tag">Уроки</span>
+        <h1>Список уроков</h1>
+        <p class="page-subtitle">
+            Выбери урок и открой его полностью для подробного изучения.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-tag">Обучение</span>
+            <h2>Доступные уроки</h2>
+            <p>Начни с подходящего уровня и изучай Python последовательно.</p>
+        </div>
+
+        <div class="features-grid">
+            {% for lesson in lessons %}
+            <article class="feature-card reveal">
+                <div class="feature-icon">📘</div>
+
+                <h3>{{ lesson.title }}</h3>
+                <p>{{ lesson.description }}</p>
+
+                <div class="lesson-meta">
+                    <span class="meta-chip">Сложность: {{ lesson.difficulty }}</span>
+
+                    {% if lesson.id in completed_ids %}
+                        <span class="meta-chip">✔ Просмотрено</span>
+                    {% endif %}
+                </div>
+
+                <a href="{% url 'lesson_detail' lesson.id %}" class="btn btn-primary">
+                    Открыть урок
+                </a>
+            </article>
+            {% empty %}
+            <div class="empty-box reveal">
+                <h3>Пока уроков нет</h3>
+                <p>Добавь уроки через админку Django.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

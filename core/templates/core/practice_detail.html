@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/practice_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="practice-page">
+    <div class="practice-container">
+
+        <div class="practice-top-nav">
+            <div class="practice-switchers">
+                {% if previous_task %}
+                    <a href="{% url 'practice_detail' previous_task.id %}" class="practice-nav-btn">← Предыдущая</a>
+                {% endif %}
+
+                {% if next_task %}
+                    <a href="{% url 'practice_detail' next_task.id %}" class="practice-nav-btn">Следующая →</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="practice-header">
+            <span class="practice-badge">{{ task.difficulty }}</span>
+            <h1 class="practice-title">{{ task.title }}</h1>
+            <p class="practice-description">{{ task.description }}</p>
+        </div>
+
+        <div class="practice-layout">
+
+            <div class="practice-main-card">
+
+                <div class="practice-section">
+                    <h2>Название</h2>
+                    <div class="practice-text">
+                        {{ task.title }}
+                    </div>
+                </div>
+
+                <div class="practice-section">
+                    <h2>Описание</h2>
+                    <div class="practice-text">
+                        {{ task.description|linebreaks }}
+                    </div>
+                </div>
+
+                <div class="practice-section">
+                    <h2>Задание</h2>
+                    <div class="practice-text">
+                        {{ task.task|linebreaks }}
+                    </div>
+                </div>
+
+                {% if task.hint %}
+                <div class="practice-section">
+                    <h2>Подсказка</h2>
+                    <div class="practice-text">
+                        {{ task.hint|linebreaks }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if task.expected_output %}
+                <div class="practice-section">
+                    <h2>Ожидаемый вывод</h2>
+                    <pre class="code-block"><code>{{ task.expected_output }}</code></pre>
+                </div>
+                {% endif %}
+
+                {% if task.solution %}
+                <div class="practice-section">
+                    <h2>Решение</h2>
+                    <pre class="code-block"><code>{{ task.solution }}</code></pre>
+                </div>
+                {% endif %}
+
+                <div class="practice-section">
+                    <h2>Сложность</h2>
+                    <div class="practice-text">
+                        {{ task.difficulty }}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="practice-terminal-card">
+                <div class="terminal-top">
+                    <h2>Редактор кода</h2>
+                    <p>Напиши решение задачи и проверь его прямо здесь.</p>
+                </div>
+
+                <div class="terminal-window">
+                    <div class="terminal-window-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-window-title">Python Editor</span>
+                    </div>
+
+                    <div class="terminal-body">
+
+                        <label>Твой код</label>
+
+                        <!-- 🔥 ВМЕСТО textarea -->
+                        <div id="editor" class="code-editor"></div>
+
+                        <div class="practice-actions">
+                            <button type="button" id="runCodeBtn" data-task="{{ task.id }}" class="btn btn-primary">
+                                Проверить
+                            </button>
+                        </div>
+
+                        <!-- 🔥 ОБНОВЛЁННЫЙ ВЫВОД -->
+                        <div id="fakeTerminal" class="fake-terminal">
+                            <span class="terminal-placeholder">Нажми "Проверить", чтобы увидеть результат...</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<script src="https://unpkg.com/monaco-editor@0.44.0/min/vs/loader.js"></script>
+
+<script>
+require.config({ paths: { vs: 'https://unpkg.com/monaco-editor@0.44.0/min/vs' } });
+
+require(['vs/editor/editor.main'], function () {
+    window.editor = monaco.editor.create(document.getElementById('editor'), {
+        value: `{% if submission %}{{ submission.code|escapejs }}{% else %}print("Hello, world!"){% endif %}`,
+        language: 'python',
+        theme: 'vs-dark',
+        fontSize: 14,
+        automaticLayout: true,
+        minimap: { enabled: false }
+    });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const runBtn = document.getElementById("runCodeBtn");
+    const terminal = document.getElementById("fakeTerminal");
+
+    if (!runBtn || !terminal) return;
+
+    runBtn.addEventListener("click", () => {
+        const taskId = runBtn.dataset.task;
+        const code = window.editor ? window.editor.getValue() : "";
+
+        fetch(`/check-code/${taskId}/`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": getCookie("csrftoken"),
+            },
+            body: "code=" + encodeURIComponent(code)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                terminal.className = "fake-terminal success";
+                terminal.textContent =
+                    "Проверка завершена.\n\n" +
+                    "Результат:\n" +
+                    data.output + "\n\n" +
+                    "✅ Всё правильно.";
+            } else {
+                terminal.className = "fake-terminal error";
+
+                let text = "Найдены ошибки:\n\n";
+                data.errors.forEach(error => {
+                    text += "- " + error + "\n";
+                });
+
+                terminal.textContent = text;
+            }
+        })
+        .catch(() => {
+            terminal.className = "fake-terminal error";
+            terminal.textContent = "Ошибка при отправке кода.";
+        });
+    });
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + "=")) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+});
+</script>
+
+</section>
+{% endblock %}

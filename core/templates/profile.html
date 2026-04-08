@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль | Python Companion{% endblock %}
+
+{% block content %}
+<section class="page-hero small">
+    <div class="container reveal">
+        <span class="section-tag">Профиль</span>
+        <h1>{{ user.username }}</h1>
+        <p class="page-subtitle">Личный кабинет пользователя и его прогресс в обучении.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container profile-layout">
+        <div class="profile-main reveal">
+
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <img src="{{ request.user.userprofile.avatar.url }}">
+                </div>
+
+                <div class="profile-info">
+                    <h2>{{ user.username }}</h2>
+                    <p>{{ user.email }}</p>
+
+                    <div class="profile-actions">
+                        <a href="{% url 'edit_profile' %}" class="btn btn-secondary">
+                            Редактировать
+                        </a>
+
+                        <button onclick="confirmLogout()" class="btn btn-danger">
+                            Выйти
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <span>Пройдено уроков</span>
+                    <h3>{{ progress.lessons|default:"0" }}</h3>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>Решено задач</span>
+                    <h3>{{ solved_count }}</h3>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>Уровень</span>
+                    <h3>{{ progress.level|default:"Новичок" }}</h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+        <div class="profile-side reveal delay-1">
+            <div class="side-card">
+                <h3>Быстрые действия</h3>
+                <ul class="sidebar-list">
+                    <li><a href="/lessons/">Продолжить обучение</a></li>
+                    <li><a href="/practice/">Открыть практику</a></li>
+                    <li><a href="/register/">Изменить данные</a></li>
+                </ul>
+            </div>
+
+            <div class="side-card">
+                <h3>Цель</h3>
+                <p>Старайся каждый день проходить хотя бы один маленький блок теории и одну задачу.</p>
+            </div>
+        </div>
+    </div>
+<script>
+function confirmLogout() {
+    if (confirm("Вы точно хотите выйти из аккаунта?")) {
+        window.location.href = "{% url 'logout' %}";
+    }
+}
+</script>
+</section>
+{% endblock %}

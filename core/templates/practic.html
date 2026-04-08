@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Практика | Python Companion{% endblock %}
+
+{% block content %}
+<section class="page-hero small">
+    <div class="container reveal">
+        <span class="section-tag">Практика</span>
+        <h1>Практические задания</h1>
+        <p class="page-subtitle">Выбери задачу и попробуй написать решение.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="practice-grid">
+            {% for task in tasks %}
+            <article class="practice-card reveal">
+                <div class="practice-top">
+                    <span class="task-level">{{ task.difficulty }}</span>
+                    <span class="task-type">Задача</span>
+                </div>
+
+                <h3>{{ task.title }}</h3>
+
+                {% if task.id in solved_tasks %}
+                <span class="solved-badge">✔ Решено</span>
+                {% endif %}
+
+                <p>{{ task.description }}</p>
+
+                <div class="practice-actions">
+                    <a href="{% url 'practice_detail' task.id %}" class="btn btn-primary">
+                        Открыть задачу
+                    </a>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-box reveal">
+                <h3>Пока задач нет</h3>
+                <p>Добавь практические задания через админку.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
