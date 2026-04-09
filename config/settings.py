@@ -10,7 +10,7 @@ SECRET_KEY = 'django-insecure-tk)ov!tn&s^s@o=nwe13s0_pfgv4ql5g5hkezmcazm@9n-n(^@
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['tlgnvsultan0303.pythonanywhere.com']
 
 LOGIN_URL = 'login'
 

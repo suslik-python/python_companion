@@ -1,0 +1,363 @@
+.practice-page {
+    min-height: 100vh;
+    padding: 48px 20px 80px;
+}
+
+.practice-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.practice-top-nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.practice-switchers {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.practice-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    background: rgba(37, 99, 235, 0.14);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.24);
+}
+
+.practice-nav-btn:hover {
+    background: rgba(37, 99, 235, 0.22);
+    color: #ffffff;
+}
+
+.practice-header {
+    max-width: 900px;
+    margin-bottom: 32px;
+}
+
+.practice-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8ab4ff;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    margin-bottom: 18px;
+}
+
+.practice-title {
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 16px;
+}
+
+.practice-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #c7d2fe;
+    margin: 0;
+    max-width: 1000px;
+}
+
+.practice-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.practice-main-card,
+.practice-terminal-card {
+    background: rgba(8, 15, 35, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(12px);
+}
+
+.practice-main-card {
+    padding: 32px;
+}
+
+.practice-section + .practice-section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.practice-section h2,
+.practice-terminal-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 18px;
+}
+
+.practice-text {
+    color: #dbe4ff;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.practice-text p {
+    margin: 0 0 16px;
+}
+
+.code-block {
+    margin: 0;
+    padding: 22px;
+    border-radius: 18px;
+    background: #071122;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #dbeafe;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-family: Consolas, Monaco, monospace;
+}
+
+.practice-terminal-card {
+    padding: 28px;
+    position: sticky;
+    top: 110px;
+}
+
+.terminal-top {
+    margin-bottom: 20px;
+}
+
+.terminal-top p {
+    color: #b8c5e3;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.terminal-window {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #08101f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-window-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.terminal-dot.red {
+    background: #ef4444;
+}
+
+.terminal-dot.yellow {
+    background: #f59e0b;
+}
+
+.terminal-dot.green {
+    background: #10b981;
+}
+
+.terminal-window-title {
+    margin-left: 10px;
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.terminal-body {
+    padding: 20px;
+}
+
+.terminal-body label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.code-editor {
+    width: 100%;
+    min-height: 280px;
+    resize: vertical;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: #030712;
+    color: #dbeafe;
+    padding: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+    font-family: Consolas, Monaco, monospace;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+.code-editor:focus {
+    border-color: rgba(96, 165, 250, 0.6);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.run-code-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 22px;
+}
+
+.run-code-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+}
+
+.output-wrapper {
+    margin-top: 4px;
+}
+
+.output-area {
+    min-height: 180px;
+    margin: 0;
+    padding: 18px;
+    border-radius: 18px;
+    background: #030712;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #dbeafe;
+    font-size: 15px;
+    line-height: 1.7;
+    font-family: Consolas, Monaco, monospace;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+@media (max-width: 1100px) {
+    .practice-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-terminal-card {
+        position: static;
+        top: unset;
+    }
+}
+
+@media (max-width: 768px) {
+    .practice-page {
+        padding: 32px 14px 60px;
+    }
+
+    .practice-top-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .practice-switchers {
+        width: 100%;
+    }
+
+    .practice-nav-btn {
+        width: 100%;
+    }
+
+    .practice-title {
+        font-size: 34px;
+    }
+
+    .practice-description {
+        font-size: 16px;
+    }
+
+    .practice-main-card,
+    .practice-terminal-card {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    .practice-section h2,
+    .practice-terminal-card h2 {
+        font-size: 24px;
+    }
+
+    .code-editor {
+        min-height: 220px;
+    }
+}
+
+.code-editor {
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.terminal-placeholder {
+    color: #6b7280;
+    font-style: italic;
+}
+
+.fake-terminal {
+    margin-top: 15px;
+    padding: 15px;
+    background: #0b0f17;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    font-family: Consolas, monospace;
+    white-space: pre-wrap;
+}
+
+.fake-terminal {
+    margin-top: 15px;
+    padding: 15px;
+    background: #0b0f17;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    font-family: Consolas, monospace;
+    white-space: pre-wrap;
+    color: #dbe3f3;
+}
+
+.fake-terminal.success {
+    color: #22c55e;
+}
+
+.fake-terminal.error {
+    color: #ef4444;
+}
