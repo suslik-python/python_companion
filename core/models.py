@@ -10,6 +10,15 @@ class UserProfile(models.Model):
     tasks_completed = models.IntegerField(default=0)
     level = models.CharField(max_length=20, default='Новичок')
 
+    @property
+    def avatar_url(self):
+        try:
+            if self.avatar and hasattr(self.avatar, 'url'):
+                return self.avatar.url
+        except:
+            pass
+        return '/static/images/default-avatar.png'
+
     def __str__(self):
         return self.user.username
 
