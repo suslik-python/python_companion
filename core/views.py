@@ -330,6 +330,7 @@ def edit_profile(request):
 @login_required
 def profile(request):
     profile_obj, created = UserProfile.objects.get_or_create(user=request.user)
+    avatar = request.user.userprofile.avatar_url
 
     completed_lessons = UserProgress.objects.filter(
         user=request.user,
@@ -349,6 +350,7 @@ def profile(request):
         'solved_count': solved_count,
         'total_tasks': total_tasks,
         'profile': profile_obj,
+        'avatar': avatar,
         'progress': {
             'lessons': completed_lessons,
             'tasks': profile_obj.tasks_completed,
