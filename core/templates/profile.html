@@ -17,7 +17,11 @@
 
             <div class="profile-card">
                 <div class="profile-avatar">
-                    <img src="{{ request.user.userprofile.avatar.url }}">
+                    {% if request.user.userprofile.avatar %}
+                        <img src="{{ request.user.userprofile.avatar.url }}">
+                    {% else %}
+                        <img src="/static/images/default-avatar.png">
+                    {% endif %}
                 </div>
 
                 <div class="profile-info">
